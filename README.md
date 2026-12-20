@@ -1,6 +1,6 @@
 # k-mem-pool
 
-K1003 · 缓冲复用池 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1003 · 缓冲复用池 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 定长缓冲复用池，按槽位与代次租借固定块缓冲，检测池耗尽与重复归还错误。
 
@@ -11,7 +11,7 @@ K1003 · 缓冲复用池 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mem_pool;`：
 
 ```sh
-k add kense-labs/k-mem-pool --version "^0.1.0"
+k add kense-labs/k-mem-pool --version "^0.1.1"
 k lock
 k audit
 ```
