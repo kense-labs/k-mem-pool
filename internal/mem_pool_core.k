@@ -1,4 +1,4 @@
-namespace core;
+namespace mem_pool_core;
 
 import std;
 

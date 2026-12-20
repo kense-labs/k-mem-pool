@@ -1,7 +1,7 @@
 namespace mem_pool;
 
 import std;
-import .internal.core;
+import .internal.mem_pool_core;
 
 struct BufferLease {
     ok:   bool = false,
@@ -34,7 +34,7 @@ fn take_buffer(p: BufferPool&, size: i64) -> BufferLease {
     if size <= 0 || size > p.block_size {
         return BufferLease { ok: false, rc: 1, .. };
     }
-    let idx = core::find_free_slot(p.in_use[..], p.cap);
+    let idx = mem_pool_core::find_free_slot(p.in_use[..], p.cap);
     if idx < 0 {
         return BufferLease { ok: false, rc: 2, .. };
     }
