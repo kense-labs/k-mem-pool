@@ -17,5 +17,8 @@ fn main() {
     var p2 = mem_pool::BufferPool { cap: 1, block_size: 16, .. };
     let z = mem_pool::take_buffer(p2, 0);
     assert(!z.ok && z.rc == 1);
+    var bad_p = mem_pool::BufferPool { cap: 0, block_size: 16, .. };
+    let e1 = mem_pool::take_buffer(bad_p, 8);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }

@@ -1,6 +1,6 @@
 package {
     name = "mem_pool"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1003 K 缓冲复用池 (系统互操作 / 内存管理)"
