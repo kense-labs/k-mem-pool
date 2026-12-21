@@ -20,14 +20,14 @@ struct BufferPool {
     gens:       i64[16] = [0; 16],
 }
 
-fn pool_diagnostic(rc: i64) -> const u8[:] {
+inline fn pool_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid pool config or buffer size"; }
     if rc == 2 { return "buffer pool exhausted"; }
     return "double free or stale buffer lease";
 }
 
-fn take_buffer(p: BufferPool&, size: i64) -> BufferLease {
+inline fn take_buffer(p: BufferPool&, size: i64) -> BufferLease {
     if p.cap <= 0 || p.cap > 16 || p.block_size <= 0 {
         return BufferLease { ok: false, rc: 1, .. };
     }
@@ -38,18 +38,18 @@ fn take_buffer(p: BufferPool&, size: i64) -> BufferLease {
     if idx < 0 {
         return BufferLease { ok: false, rc: 2, .. };
     }
-    p.in_use[idx] = 1;
-    p.gens[idx] += 1;
+    p.in_use[(idx) & 15] = 1;
+    p.gens[(idx) & 15] += 1;
     p.used += 1;
     p.peak = max(p.peak, p.used);
-    return BufferLease { ok: true, rc: 0, slot: idx, gen: p.gens[idx], size: size };
+    return BufferLease { ok: true, rc: 0, slot: idx, gen: p.gens[(idx) & 15], size: size };
 }
 
-fn return_buffer(p: BufferPool&, lease: BufferLease) -> i64 {
-    if lease.slot < 0 || lease.slot >= p.cap || p.in_use[lease.slot] == 0 || p.gens[lease.slot] != lease.gen {
+inline fn return_buffer(p: BufferPool&, lease: BufferLease) -> i64 {
+    if lease.slot < 0 || lease.slot >= p.cap || p.in_use[(lease.slot) & 15] == 0 || p.gens[(lease.slot) & 15] != lease.gen {
         return 3;
     }
-    p.in_use[lease.slot] = 0;
+    p.in_use[(lease.slot) & 15] = 0;
     p.used -= 1;
     return 0;
 }
